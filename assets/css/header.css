@@ -1,0 +1,103 @@
+.header .btn-group {
+  display: none;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-block: 28px;
+  background-color: var(--smokey-black);
+  transition: var(--transition);
+  z-index: 4;
+}
+
+.header.active {
+  background-color: var(--eerie-black-1);
+  padding-block: 18px;
+  box-shadow: var(--shadow);
+}
+
+.header .container,
+.navbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-open-btn {
+  color: var(--white_50);
+  font-size: 30px;
+  transition: var(--transition);
+}
+
+.nav-open-btn:is(:hover, :focus) {
+  color: var(--ultramarine-blue);
+}
+
+.navbar {
+  position: fixed;
+  background-color: var(--eerie-black-1);
+  color: var(--alice-blue);
+  top: 0;
+  right: -400px;
+  max-width: 400px;
+  height: 100vh;
+  padding: 40px 16px;
+  z-index: 2;
+  visibility: hidden;
+  transition: 0.25s var(--cubic-in);
+}
+
+.navbar.active {
+  visibility: visible;
+  transform: translateX(-400px);
+  transition: 0.5s var(--cubic-out);
+}
+
+.navbar-top {
+  margin-block-end: 30px;
+}
+
+.nav-close-btn {
+  background-color: var(--fiery-rose_12);
+  color: var(--fiery-rose);
+  font-size: 20px;
+  padding: 5px;
+  border-radius: var(--radius-circle);
+}
+
+.nav-close-btn ion-icon {
+  --ionicon-stroke-width: 45px;
+}
+
+.navbar-link {
+  font-family: var(--ff-poppins);
+  font-size: var(--fs-6);
+  padding: 8px 16px;
+  transition: var(--transition);
+}
+
+.navbar-link:is(:hover, :focus) {
+  color: var(--ultramarine-blue);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--smokey-black);
+  transition: var(--transition);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.overlay.active {
+  pointer-events: all;
+  opacity: 0.75;
+  visibility: visible;
+}
